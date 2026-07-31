@@ -1,0 +1,209 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Product } from '../../data/types';
+import { products } from '../../data/products';
+import { ArrowUpRight, ArrowRight } from '../ui/Icon';
+import TechIcon from '../ui/TechIcon';
+import QwisprVisual from '../home/QwisprVisual';
+import Reveal from '../ui/Reveal';
+
+function Meta({ label, value }: { label: string; value: string }) {
+    return (
+        <div>
+            <dt className="eyebrow">{label}</dt>
+            <dd className="mt-2 text-sm text-ink-body">{value}</dd>
+        </div>
+    );
+}
+
+export default function CaseStudy({ product }: { product: Product }) {
+    const idx = products.findIndex((p) => p.slug === product.slug);
+    const next = products[(idx + 1) % products.length] ?? product;
+
+    return (
+        <article style={{ ['--accent' as string]: product.accent }} className="pt-28 md:pt-32">
+            <div className="shell">
+                {/* breadcrumb */}
+                <Link href="/#products" className="ulink text-sm text-ink-muted">
+                    <span className="rotate-180 inline-flex">
+                        <ArrowRight size={14} />
+                    </span>
+                    All products
+                </Link>
+
+                {/* header */}
+                <header className="mt-8 md:mt-10 grid lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-16 lg:items-end">
+                    <div>
+                        <span className="eyebrow">{product.category}</span>
+                        <h1 className="mt-4 font-display text-display-lg text-ink">{product.name}</h1>
+                        <p className="mt-4 accent-italic text-3xl text-ink-body max-w-2xl">{product.tagline}</p>
+                    </div>
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-6 lg:border-l lg:border-line lg:pl-10">
+                        <Meta label="Role" value={product.role} />
+                        <Meta label="Timeline" value={product.period} />
+                        <Meta label="Status" value={product.status} />
+                        <div className="col-span-2">
+                            <dt className="eyebrow">Links</dt>
+                            <dd className="mt-2">
+                                {product.url ? (
+                                    <a
+                                        href={product.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="ulink text-sm"
+                                        style={{ color: product.accent }}
+                                    >
+                                        {product.urlLabel ?? product.url}
+                                        <ArrowUpRight size={13} />
+                                    </a>
+                                ) : (
+                                    <span className="text-sm text-ink-muted">—</span>
+                                )}
+                            </dd>
+                        </div>
+                    </dl>
+                </header>
+
+                {/* lead visual */}
+                <Reveal className="mt-12 md:mt-16">
+                    {product.coverKind === 'qwispr' ? (
+                        <div className="max-w-xl mx-auto">
+                            <QwisprVisual />
+                        </div>
+                    ) : product.cover ? (
+                        <div
+                            className={`relative overflow-hidden rounded-2xl border ${
+                                product.coverKind === 'cover'
+                                    ? 'mx-auto max-w-3xl border-line shadow-lift'
+                                    : product.cover.dark
+                                      ? 'bg-noir border-bone-line'
+                                      : 'bg-paper-sunk border-line'
+                            }`}
+                        >
+                            {/* the cover art is exactly 4:3, so object-cover crops nothing */}
+                            <div
+                                className={`relative ${
+                                    product.coverKind === 'cover' ? 'aspect-[4/3]' : 'aspect-[16/10]'
+                                }`}
+                            >
+                                <Image
+                                    src={product.cover.src}
+                                    alt={product.cover.alt}
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1200px) 100vw, 768px"
+                                    className={
+                                        product.cover.dark || product.coverKind === 'cover'
+                                            ? 'object-cover object-top'
+                                            : 'object-contain p-6'
+                                    }
+                                />
+                            </div>
+                        </div>
+                    ) : null}
+                </Reveal>
+
+                {/* summary */}
+                <Reveal className="mt-14 md:mt-20 max-w-3xl">
+                    <p className="font-display text-display-sm text-ink leading-snug text-balance">{product.summary}</p>
+                </Reveal>
+
+                {/* build sections */}
+                <div className="mt-14 md:mt-24 space-y-14 md:space-y-20">
+                    {product.build.map((block, i) => (
+                        <Reveal
+                            as="section"
+                            key={i}
+                            className="grid md:grid-cols-[0.5fr_1.5fr] gap-4 md:gap-14"
+                        >
+                            <div className="flex items-start gap-4">
+                                <span className="eyebrow-index pt-1">{String(i + 1).padStart(2, '0')}</span>
+                                <h2 className="font-display text-2xl text-ink">{block.heading}</h2>
+                            </div>
+                            <div className="space-y-4 text-lg leading-relaxed text-ink-body max-w-prose">
+                                {block.body.map((p, j) => (
+                                    <p key={j}>{p}</p>
+                                ))}
+                            </div>
+                        </Reveal>
+                    ))}
+                </div>
+
+                {/* gallery */}
+                {product.gallery.length > 0 && (
+                    <div className="mt-16 md:mt-24 grid sm:grid-cols-2 gap-5 md:gap-6">
+                        {product.gallery.map((shot, i) => (
+                            <Reveal
+                                key={shot.src}
+                                delay={(i % 2) * 80}
+                                className={`relative rounded-xl overflow-hidden border ${
+                                    shot.dark ? 'bg-noir border-bone-line' : 'bg-paper-sunk border-line'
+                                }`}
+                            >
+                                <div className={`relative aspect-[4/3] ${shot.dark ? '' : 'p-4'}`}>
+                                    <Image
+                                        src={shot.src}
+                                        alt={shot.alt}
+                                        fill
+                                        sizes="(max-width: 640px) 100vw, 46vw"
+                                        className={shot.dark ? 'object-cover object-top' : 'object-contain'}
+                                    />
+                                </div>
+                            </Reveal>
+                        ))}
+                    </div>
+                )}
+
+                {/* footer meta: tech + demonstrates */}
+                <div className="mt-16 md:mt-24 grid md:grid-cols-2 gap-10 md:gap-16 pt-12 border-t border-line">
+                    <div>
+                        <p className="eyebrow mb-4">Built with</p>
+                        <ul className="flex flex-wrap gap-2">
+                            {product.tech.map((t) => (
+                                <li key={t} className="chip gap-1.5">
+                                    <TechIcon name={t} size={13} />
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div>
+                        <p className="eyebrow mb-4">What it demonstrates</p>
+                        <ul className="space-y-2">
+                            {product.demonstrates.map((d) => (
+                                <li key={d} className="flex items-center gap-3 text-ink-body">
+                                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: product.accent }} />
+                                    {d}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {/* next product */}
+            <div className="mt-20 md:mt-28 bg-paper-sunk border-t border-line">
+                <div className="shell py-14 md:py-20">
+                    <div className="flex items-center justify-between gap-6">
+                        <div>
+                            <p className="eyebrow">Next product</p>
+                            <Link
+                                href={`/work/${next.slug}`}
+                                className="mt-3 inline-block font-display text-display-sm text-ink hover:text-flame transition-colors"
+                            >
+                                {next.name}
+                            </Link>
+                        </div>
+                        <Link
+                            href={`/work/${next.slug}`}
+                            aria-label={`Next: ${next.name}`}
+                            className="shrink-0 inline-flex h-14 w-14 items-center justify-center rounded-full border border-line-strong text-ink hover:bg-ink hover:text-paper transition-colors"
+                        >
+                            <ArrowRight size={20} />
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </article>
+    );
+}

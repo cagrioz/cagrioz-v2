@@ -1,0 +1,14 @@
+{
+    "name": "Cagri Ozarpaci — AI Product Engineer",
+    "short_name": "Cagri Ozarpaci",
+    "description": "Product engineer building AI products end to end.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F3EFE7",
+    "theme_color": "#16140F",
+    "icons": [
+        { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+        { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+        { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+    ]
+}

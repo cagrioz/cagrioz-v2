@@ -1,0 +1,36 @@
+import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
+import { products, getProduct } from '../../data/products';
+import type { Product } from '../../data/types';
+import Seo from '../../components/Seo';
+import CaseStudy from '../../components/case/CaseStudy';
+
+interface Props {
+    product: Product;
+}
+
+const WorkPage: NextPage<Props> = ({ product }) => {
+    return (
+        <>
+            <Seo
+                title={`${product.name} — Case Study`}
+                description={product.summary}
+                path={`/work/${product.slug}`}
+            />
+            <CaseStudy product={product} />
+        </>
+    );
+};
+
+export const getStaticPaths: GetStaticPaths = async () => ({
+    paths: products.map((p) => ({ params: { slug: p.slug } })),
+    fallback: false,
+});
+
+export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
+    const slug = params?.slug as string;
+    const product = getProduct(slug);
+    if (!product) return { notFound: true };
+    return { props: { product } };
+};
+
+export default WorkPage;
