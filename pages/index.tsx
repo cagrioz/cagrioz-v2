@@ -24,7 +24,7 @@ const Home: NextPage = () => {
         sameAs: [
             'https://github.com/cagrioz',
             'https://www.linkedin.com/in/cagrioz',
-            'https://www.upwork.com/freelancers/cagrioz',
+            site.upwork.url,
             'https://twitter.com/cagrioz30',
         ],
     };

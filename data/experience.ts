@@ -3,6 +3,28 @@ import type { ClimbStep, Engagement } from './types';
 // Recent, substantial client engagements — "joins existing products and ships fast."
 export const engagements: Engagement[] = [
     {
+        name: 'Meet Eric',
+        role: 'Tech Lead',
+        period: '2026',
+        summary: 'Meet Eric helps growth teams trace the customer journey from a website visit to revenue. I lead technical work on the product, including how Eric interprets analytics and explains its findings.',
+        contributions: [
+            'Tightened reporting so a page comparison uses the selected analytics property and an ad-platform return uses revenue attributed to that platform.',
+            'Reviewed changes across the team and added regression coverage for how Eric explains low-volume data.',
+        ],
+        tech: ['TypeScript', 'Supabase', 'Google Analytics', 'AI agents'],
+    },
+    {
+        name: 'Rentumo',
+        role: 'Senior Growth Engineer & Senior Product Manager',
+        period: '2026',
+        summary: 'Rentumo helps renters find new listings and reach landlords quickly. My work combined product management with hands-on growth engineering.',
+        contributions: [
+            'Reviewed the UK renter journey from search and listing pages through the contact step, Premium trial and renewal.',
+            'Worked with the founding team on product priorities, including the flatshare experience.',
+        ],
+        tech: ['Product management', 'Funnel analysis', 'Conversion optimization'],
+    },
+    {
         name: 'Parrot AI',
         role: 'Product / Full-Stack Engineer',
         period: 'Jun — Jul 2026',
@@ -64,10 +86,22 @@ export const engagements: Engagement[] = [
 export const climb: ClimbStep[] = [
     {
         period: '2026',
+        org: 'Meet Eric',
+        role: 'Tech Lead',
+        note: 'Led engineering work on an AI growth product that connects customer journeys, analytics and revenue.',
+        tag: 'Latest',
+    },
+    {
+        period: '2026',
+        org: 'Rentumo',
+        role: 'Senior Growth Engineer & Senior Product Manager',
+        note: 'Brought product management and growth engineering together on a rental search platform, starting with the renter journey and subscription funnel.',
+    },
+    {
+        period: '2026',
         org: 'Parrot AI',
         role: 'Product / Full-Stack Engineer',
         note: 'Dropped into a live, high-traffic consumer AI platform and shipped production frontend within days — multi-turn image editing, model pickers, credits, async generation states.',
-        tag: 'Latest',
     },
     {
         period: '2025 — 2026',

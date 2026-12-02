@@ -35,8 +35,8 @@ export default function Work() {
                                                 style={{ height: isIcon ? 30 : 28, width: 'auto' }}
                                             />
                                         )}
-                                        {isIcon && (
-                                            <span className="font-display text-xl font-semibold text-ink">Parrot AI</span>
+                                        {(isIcon || !e.logo) && (
+                                            <span className="font-display text-xl font-semibold text-ink">{e.name}</span>
                                         )}
                                     </div>
                                     <p className="mt-4 text-sm font-medium text-ink">{e.role}</p>
