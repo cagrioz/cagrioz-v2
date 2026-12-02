@@ -16,7 +16,6 @@ export default function Work() {
 
                 <div className="mt-14 md:mt-20 space-y-5">
                     {engagements.map((e) => {
-                        const isIcon = e.name === 'Parrot AI';
                         return (
                             <Reveal
                                 as="article"
@@ -28,14 +27,14 @@ export default function Work() {
                                         {e.logo && (
                                             <Image
                                                 src={e.logo}
-                                                alt={e.name}
+                                                alt={e.logoIsMark ? '' : e.name}
                                                 width={e.logoWidth ?? 96}
                                                 height={e.logoHeight ?? 32}
                                                 unoptimized
-                                                style={{ height: isIcon ? 30 : 28, width: 'auto' }}
+                                                style={{ height: e.logoIsMark ? 30 : 28, width: 'auto' }}
                                             />
                                         )}
-                                        {(isIcon || !e.logo) && (
+                                        {(e.logoIsMark || !e.logo) && (
                                             <span className="font-display text-xl font-semibold text-ink">{e.name}</span>
                                         )}
                                     </div>

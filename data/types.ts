@@ -49,6 +49,7 @@ export interface Engagement {
     role: string;
     period: string;
     logo?: string;
+    logoIsMark?: boolean;
     logoWidth?: number;
     logoHeight?: number;
     summary: string;

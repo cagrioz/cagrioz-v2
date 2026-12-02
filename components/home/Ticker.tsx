@@ -24,6 +24,8 @@ type Item = {
  * logo so a 7:1 wordmark (OSF) and a 2.4:1 one (Levity) read at the same weight.
  */
 const items: Item[] = [
+    { name: 'Meet Eric', src: '/media/logos/meet-eric.png', w: 240, h: 122, box: 20, mark: true },
+    { name: 'Rentumo', src: '/media/logos/rentumo.svg', w: 200, h: 50, box: 20 },
     { name: 'HeliosX', src: '/media/heliosx/heliosx.svg', w: 130, h: 47, box: 20 },
     { name: 'Eevy AI', src: '/media/eevy/logo.png', w: 210, h: 59, box: 19 },
     { name: 'Parrot AI', src: '/media/logos/parrot.png', w: 40, h: 40, box: 21, mark: true, tile: true },
@@ -53,7 +55,7 @@ export default function Ticker() {
                         >
                             <Image
                                 src={it.src}
-                                alt={it.name}
+                                alt={it.mark ? '' : it.name}
                                 width={it.w}
                                 height={it.h}
                                 unoptimized

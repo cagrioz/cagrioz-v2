@@ -4,6 +4,10 @@ import type { ClimbStep, Engagement } from './types';
 export const engagements: Engagement[] = [
     {
         name: 'Meet Eric',
+        logo: '/media/logos/meet-eric.png',
+        logoWidth: 240,
+        logoHeight: 122,
+        logoIsMark: true,
         role: 'Tech Lead',
         period: '2026',
         summary: 'Meet Eric helps growth teams trace the customer journey from a website visit to revenue. I lead technical work on the product, including how Eric interprets analytics and explains its findings.',
@@ -15,6 +19,9 @@ export const engagements: Engagement[] = [
     },
     {
         name: 'Rentumo',
+        logo: '/media/logos/rentumo.svg',
+        logoWidth: 200,
+        logoHeight: 50,
         role: 'Senior Growth Engineer & Senior Product Manager',
         period: '2026',
         summary: 'Rentumo helps renters find new listings and reach landlords quickly. My work combined product management with hands-on growth engineering.',
@@ -29,6 +36,7 @@ export const engagements: Engagement[] = [
         role: 'Product / Full-Stack Engineer',
         period: 'Jun — Jul 2026',
         logo: '/media/parrot/logo.png',
+        logoIsMark: true,
         logoWidth: 40,
         logoHeight: 40,
         summary:
