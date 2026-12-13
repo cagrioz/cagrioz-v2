@@ -1,5 +1,5 @@
-import Image, { getImageProps } from 'next/image';
-import { useRef, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import projects from '../../data/portfolio.json';
 import { ArrowUpRight } from '../ui/Icon';
 import styles from './WorkIndex.module.css';
@@ -8,39 +8,132 @@ const filters = ['All work', 'AI engineering', 'Growth & CRO', 'Full-stack'] as 
 type Filter = (typeof filters)[number];
 type Project = (typeof projects)[number];
 
-function CaseCover({ project, featured }: { project: Project; featured: boolean }) {
-    const { slug, coverAlt } = project;
-    // The lead gets its own wide composition. Phones use the full portrait-friendly cover.
-    const wide = featured
-        ? getImageProps({
-              src: `/media/cases/${slug}-feature.webp`,
-              width: 2400,
-              quality: 88,
-              height: 1200,
-              sizes: '(max-width: 1248px) 92vw, 1152px',
-              alt: coverAlt,
-          }).props
-        : null;
+function ProjectGallery({ items, onOpen }: { items: Project[]; onOpen: (index: number) => void }) {
+    const track = useRef<HTMLDivElement>(null);
+    const target = useRef<number | null>(null);
+    const returnToHeading = useRef(false);
+    const [expanded, setExpanded] = useState(false);
+    const [atStart, setAtStart] = useState(true);
+    const [atEnd, setAtEnd] = useState(false);
+
+    useEffect(() => {
+        const el = track.current;
+        if (!el || expanded) return;
+        if (returnToHeading.current) {
+            returnToHeading.current = false;
+            el.closest('section')?.scrollIntoView();
+        }
+        function resetTarget() {
+            target.current = null;
+        }
+        function update() {
+            if (!el) return;
+            if (target.current !== null && Math.abs(el.scrollLeft - target.current) < 1) resetTarget();
+            setAtStart(el.scrollLeft < 2);
+            setAtEnd(el.scrollWidth - el.clientWidth - el.scrollLeft < 2);
+        }
+        const observer = new ResizeObserver(() => {
+            resetTarget();
+            update();
+        });
+        observer.observe(el);
+        el.addEventListener('scroll', update, { passive: true });
+        el.addEventListener('scrollend', resetTarget);
+        el.addEventListener('pointerdown', resetTarget);
+        el.addEventListener('wheel', resetTarget, { passive: true });
+        update();
+        return () => {
+            observer.disconnect();
+            el.removeEventListener('scroll', update);
+            el.removeEventListener('scrollend', resetTarget);
+            el.removeEventListener('pointerdown', resetTarget);
+            el.removeEventListener('wheel', resetTarget);
+            resetTarget();
+        };
+    }, [expanded]);
+
+    function move(direction: number) {
+        const el = track.current;
+        if (!el || (direction === -1 ? atStart : atEnd)) return;
+        const first = el.children[0];
+        const second = el.children[1];
+        if (!first || !second) return;
+        const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+        const count = Math.max(1, Math.round(el.clientWidth / stride));
+        const next = (target.current ?? el.scrollLeft) + direction * count * stride;
+        target.current = Math.max(0, Math.min(next, el.scrollWidth - el.clientWidth));
+        el.scrollTo({ left: target.current });
+    }
+
     return (
-        <picture className={styles.art}>
-            {wide && (
-                <source
-                    media="(min-width: 768px)"
-                    srcSet={wide.srcSet}
-                    sizes={wide.sizes}
-                    width="2400"
-                    height="1200"
-                />
-            )}
-            <Image
-                src={`/media/cases/${slug}.webp`}
-                width={1600}
-                quality={87}
-                height={1200}
-                sizes={featured ? '92vw' : '(max-width: 699px) 92vw, (max-width: 1248px) 46vw, 560px'}
-                alt={coverAlt}
-            />
-        </picture>
+        <>
+            <div id="project-list" ref={track} className={`${styles.grid} ${expanded ? styles.expanded : ''}`}>
+                {items.map((project, i) => (
+                    <article key={project.slug} id={project.slug}>
+                        <h3>
+                            <button
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-label={`View ${project.name} project`}
+                                onClick={() => onOpen(i)}
+                            >
+                                <span className={styles.art}>
+                                    <Image
+                                        src={`/media/cases/${project.slug}.webp`}
+                                        alt={project.coverAlt}
+                                        width={1600}
+                                        height={1200}
+                                        quality={88}
+                                        sizes="(max-width: 639px) 90vw, (max-width: 939px) 44vw, (max-width: 1248px) 30vw, 370px"
+                                    />
+                                </span>
+                                <span className={styles.caption}>
+                                    {project.name}
+                                    <ArrowUpRight size={17} />
+                                </span>
+                            </button>
+                        </h3>
+                    </article>
+                ))}
+            </div>
+            <div className={styles.controls}>
+                <button
+                    type="button"
+                    aria-controls="project-list"
+                    aria-expanded={expanded}
+                    className="ulink text-sm"
+                    onClick={() => {
+                        returnToHeading.current = expanded;
+                        setExpanded(!expanded);
+                    }}
+                >
+                    {expanded ? 'Show fewer projects' : `View all ${items.length} projects`}
+                    <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+                </button>
+                {!expanded && (
+                    <div className={styles.pager}>
+                        <button
+                            type="button"
+                            aria-label="Previous projects"
+                            aria-controls="project-list"
+                            aria-disabled={atStart}
+                            onClick={() => move(-1)}
+                        >
+                            ←
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Next projects"
+                            aria-controls="project-list"
+                            aria-disabled={atEnd}
+                            onClick={() => move(1)}
+                        >
+                            →
+                        </button>
+                    </div>
+                )}
+            </div>
+        </>
     );
 }
 
@@ -77,11 +170,11 @@ export default function Products() {
     }
 
     return (
-        <section id="products" className="py-16 md:py-24">
+        <section id="products" className="-scroll-mt-8 py-10 md:-scroll-mt-6 md:py-14">
             <div className="shell">
                 <div className={styles.head}>
                     <h2 className="font-display text-display-md">
-                        Selected <i className="accent-italic">work</i>
+                        Selected <i className="accent-italic text-gradient">work</i>
                     </h2>
                     <div className={styles.filters} role="group" aria-label="Filter projects">
                         {filters.map((option) => (
@@ -106,34 +199,7 @@ export default function Products() {
                 <p aria-live="polite" className="sr-only">
                     {visible.length} projects
                 </p>
-                <div className={styles.grid} key={filter}>
-                    {visible.map((project, i) => {
-                        const featured = project.slug === 'sidely' && filter === 'All work';
-                        return (
-                            <article
-                                id={project.slug}
-                                key={project.slug}
-                                className={featured ? styles.lead : undefined}
-                            >
-                                <CaseCover project={project} featured={featured} />
-                                <div className={styles.caption}>
-                                    <h3>
-                                        <button
-                                            type="button"
-                                            aria-haspopup="dialog"
-                                            aria-label={`View ${project.name} project`}
-                                            onClick={() => show(i)}
-                                        >
-                                            {project.name} <ArrowUpRight size={20} />
-                                        </button>
-                                    </h3>
-                                    <p className={styles.summary}>{project.summary}</p>
-                                    {featured && <ProjectLink project={project} />}
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
+                <ProjectGallery key={filter} items={visible} onOpen={show} />
             </div>
             <dialog
                 className={styles.viewer}
@@ -141,7 +207,7 @@ export default function Products() {
                 aria-labelledby="project-title"
                 onClose={() => setCurrent(null)}
                 onKeyDown={(event) => {
-                    if (current === null) return;
+                    if (current === null || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
                     if (event.key === 'ArrowRight') show((current + 1) % visible.length);
                     if (event.key === 'ArrowLeft') show((current + visible.length - 1) % visible.length);
                 }}
