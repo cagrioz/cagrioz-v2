@@ -29,12 +29,10 @@ export default function Contact() {
                     </span>
 
                     <h2 className="mt-7 font-display text-display-lg text-bone text-balance">
-                        Let&apos;s build something people <span className="accent-italic text-gradient">actually</span>{' '}
-                        use.
+                        What would you like to <span className="accent-italic text-gradient">improve?</span>
                     </h2>
                     <p className="mt-6 text-lg md:text-xl text-bone-muted leading-relaxed max-w-2xl mx-auto">
-                        New AI product from scratch, or an existing one that needs to get better — I take on a few
-                        engagements at a time. If that&apos;s you, let&apos;s talk.
+                        Tell me about an AI feature that keeps failing or a step where customers leave. I’ll suggest what to investigate first and how to measure the change.
                     </p>
 
                     <div className="mt-9 flex flex-wrap justify-center items-center gap-3">

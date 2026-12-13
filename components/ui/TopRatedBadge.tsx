@@ -39,7 +39,7 @@ export default function TopRatedBadge({ className = '' }: { className?: string }
             target="_blank"
             rel="noopener noreferrer"
             className={`group inline-flex items-center gap-3 ${className}`}
-            aria-label={`${site.upwork.badge} on Upwork — ${site.upwork.jss}, ${site.upwork.rating} rating`}
+            aria-label={`${site.upwork.badge} on Upwork — ${site.upwork.jss}`}
         >
             <span className="h-8 w-8 shrink-0 transition-transform duration-500 ease-editorial group-hover:scale-110">
                 <Rosette />

@@ -32,12 +32,8 @@ const items: Item[] = [
     { name: 'MedExpress', src: '/media/heliosx/medexpress.png', w: 1110, h: 254, box: 17, maxW: 84 },
     { name: 'ZipHealth', src: '/media/heliosx/ziphealth.png', w: 288, h: 76, box: 18, maxW: 84 },
     { name: 'Levity', src: '/media/logos/levity.svg', w: 96, h: 40, box: 20 },
-    { name: 'RocketRx', src: '/media/logos/rocketrx.png', w: 364, h: 64, box: 16, maxW: 84 },
     { name: 'Osmosis', src: '/media/logos/osmosis-mark.png', w: 32, h: 32, box: 21, mark: true },
-    { name: 'OSF Digital', src: '/media/clients/osf.png', w: 820, h: 115, box: 14, maxW: 84 },
-    { name: 'Upwork', src: '/media/clients/upwork.png', w: 320, h: 86, box: 18, maxW: 84 },
     { name: 'Urbx', src: '/media/logos/urbx.svg', w: 123, h: 30, box: 17, maxW: 84 },
-    { name: 'Vesl', src: '/media/logos/vesl.png', w: 284, h: 56, box: 16, maxW: 84 },
 ];
 
 export default function Ticker() {

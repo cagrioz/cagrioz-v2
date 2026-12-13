@@ -1,0 +1,194 @@
+[
+    {
+        "slug": "sidely",
+        "name": "Sidely",
+        "title": "Sidely | Google Ads AI agent with human approval",
+        "role": "Founder & AI Engineer",
+        "description": "I built Sidely to catch changes in Google Ads accounts between manual reviews. It checks performance about every two hours, investigates shifts in spend and sends briefs to Telegram or Slack. In the default mode, the owner approves each change. Even on Autopilot, increases in daily spend require approval. Sidely reads the account again to verify the result.",
+        "skills": [
+            "AI Agent Development",
+            "API Integration",
+            "TypeScript",
+            "Next.js",
+            "Supabase"
+        ],
+        "focus": [
+            "AI engineering",
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "meet-eric",
+        "name": "Meet Eric",
+        "title": "Meet Eric | AI analytics and revenue attribution",
+        "role": "Tech Lead",
+        "description": "I led engineering work on an AI analytics product for growth teams. When someone asks which page or ad channel drove revenue, the answer depends on the analytics property and attribution rules. I tightened those checks, reviewed changes across the team and added regression tests for how the agent explains results when there is too little data to draw a conclusion.",
+        "skills": [
+            "AI Agent Development",
+            "TypeScript",
+            "Supabase",
+            "Google Analytics",
+            "Automated Testing"
+        ],
+        "focus": [
+            "AI engineering",
+            "Growth & CRO"
+        ]
+    },
+    {
+        "slug": "rentumo",
+        "name": "Rentumo",
+        "title": "Rentumo | Rental search and subscription funnel",
+        "role": "Senior Growth Engineer & Senior Product Manager",
+        "description": "I reviewed the UK renter journey from the first search to contacting a landlord, starting a Premium trial and renewing. I mapped the points where a renter has to decide whether to continue or pay and worked with the founders on product priorities, including the flatshare experience.",
+        "skills": [
+            "Conversion Rate Optimization",
+            "Product Management",
+            "Funnel Analysis"
+        ],
+        "focus": [
+            "Growth & CRO"
+        ]
+    },
+    {
+        "slug": "parrot",
+        "name": "Parrot AI",
+        "title": "Parrot AI | Image editing and AI generation workflows",
+        "role": "Product Engineer",
+        "description": "I joined a live consumer AI product and shipped changes to multi-turn image editing, reference images and model selection. I worked on the states people see while a generation is running, when it fails and when it times out. I also improved the purchase flow for credits and automatic reloads across screen sizes.",
+        "skills": [
+            "React",
+            "Next.js",
+            "React Native",
+            "TypeScript",
+            "Generative AI"
+        ],
+        "focus": [
+            "AI engineering",
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "medexpress",
+        "name": "MedExpress",
+        "title": "MedExpress | Patient onboarding and A/B testing",
+        "role": "Growth Engineer at HeliosX",
+        "description": "I built patient-facing pages in React and Next.js for MedExpress as part of HeliosX. I translated product designs into reusable components and ran A/B tests in Amplitude. The focus was the path from starting a consultation to checkout, so the team could evaluate changes against the next step in the patient journey.",
+        "skills": [
+            "Conversion Rate Optimization",
+            "A/B Testing",
+            "React",
+            "Next.js",
+            "TypeScript"
+        ],
+        "focus": [
+            "Growth & CRO"
+        ]
+    },
+    {
+        "slug": "eevy",
+        "name": "Eevy AI",
+        "title": "Eevy AI | Shopify CRO experiments across seven stores",
+        "role": "Full Stack & Growth Engineer",
+        "description": "I built an A/B test editor with live preview and parts of the analytics dashboard for Eevy AI. For Dentis, I implemented storefront experiments across seven country stores, including bundle selection, review placement, shipping information and FAQs. I wired each variation into the testing system and checked the experience across markets.",
+        "skills": [
+            "Conversion Rate Optimization",
+            "A/B Testing",
+            "Shopify",
+            "React",
+            "TypeScript"
+        ],
+        "focus": [
+            "Growth & CRO",
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "ziphealth",
+        "name": "ZipHealth",
+        "title": "ZipHealth | Telehealth checkout and experimentation",
+        "role": "Full Stack & Growth Engineer at HeliosX",
+        "description": "My HeliosX work included ZipHealth, where I contributed to patient-facing web experiences. Across the group I built reusable React components, tested changes to onboarding and checkout with Amplitude Experiment and wrote Jest tests for shared behavior. That let the team test variants while keeping core functionality consistent across brands.",
+        "skills": [
+            "A/B Testing",
+            "Conversion Rate Optimization",
+            "React",
+            "TypeScript",
+            "Jest"
+        ],
+        "focus": [
+            "Growth & CRO",
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "osmosis",
+        "name": "Osmosis",
+        "title": "Osmosis by Elsevier | Next.js migration for medical education",
+        "role": "Full Stack Engineer",
+        "description": "I worked with Elsevier’s team on the Next.js migration of Osmosis, a medical education platform. My work focused on the React frontend and preserving existing behavior during the migration. The team maintained test coverage above 90% while moving the web application to Next.js.",
+        "skills": [
+            "React",
+            "Next.js",
+            "JavaScript",
+            "Jest",
+            "Front-End Development"
+        ],
+        "focus": [
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "levity",
+        "name": "Levity",
+        "title": "Levity | Conversion testing for a telehealth platform",
+        "role": "Full Stack & Growth Engineer at HeliosX",
+        "description": "I worked on Levity’s patient-facing frontend as part of the HeliosX growth team. I implemented product designs in React and Next.js and ran A/B tests to compare variants. My role covered both building the interface and helping the team evaluate how changes affected progression through the patient journey.",
+        "skills": [
+            "Conversion Rate Optimization",
+            "A/B Testing",
+            "React",
+            "Next.js",
+            "GraphQL"
+        ],
+        "focus": [
+            "Growth & CRO",
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "urbx",
+        "name": "Urbx",
+        "title": "Urbx | React frontend migration and admin dashboard",
+        "role": "Full Stack Engineer",
+        "description": "I translated Figma designs into React and Next.js for a logistics technology company. I migrated the existing frontend, worked on page performance and contributed to the internal admin dashboard alongside the engineering team.",
+        "skills": [
+            "React",
+            "Next.js",
+            "Node.js",
+            "REST API",
+            "Tailwind CSS"
+        ],
+        "focus": [
+            "Full-stack"
+        ]
+    },
+    {
+        "slug": "audiancer",
+        "name": "Audiancer",
+        "title": "Audiancer | AI analysis of audience comments",
+        "role": "Product Owner & Full Stack Engineer",
+        "description": "I built a tool that turns social media comments into an audience research brief. It groups pain points and objections, surfaces sentiment and suggests content ideas. I added structured model outputs, checks for thin evidence and retry handling for unreliable data providers. Usage metering and subscription billing connect each report to the cost of generating it.",
+        "skills": [
+            "AI App Development",
+            "Next.js",
+            "TypeScript",
+            "OpenAI API",
+            "Firebase"
+        ],
+        "focus": [
+            "AI engineering",
+            "Full-stack"
+        ]
+    }
+]

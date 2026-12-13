@@ -12,7 +12,7 @@ export default function Capabilities() {
                         <span className="eyebrow">What I do</span>
                     </div>
                     <h2 className="mt-5 font-display text-display-md text-ink">
-                        Full-stack, end to end — with <span className="accent-italic text-gradient">AI</span> in the loop.
+                        How I help <span className="accent-italic text-gradient">product teams</span>
                     </h2>
                 </Reveal>
 

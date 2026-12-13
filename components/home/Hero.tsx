@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { site } from '../../data/site';
 import { ArrowUpRight } from '../ui/Icon';
-import ClaudeCode from '../ui/ClaudeCode';
 import TopRatedBadge from '../ui/TopRatedBadge';
 
 export default function Hero() {
@@ -34,14 +33,13 @@ export default function Hero() {
                             Izmir · Remote
                         </p>
 
-                        <p className="mt-7 font-mono text-sm text-ink-muted">Hi, I&apos;m Cagri —</p>
+                        <p className="mt-7 font-mono text-sm text-ink-muted">Cagri Ozarpaci · Full Stack AI Engineer</p>
                         <h1 className="mt-3 font-display font-medium text-display-lg text-ink max-w-[13ch]">
-                            I build AI products people <span className="accent-italic text-gradient">actually</span> use.
+                            I build AI agents and test what drives <span className="accent-italic text-gradient">growth.</span>
                         </h1>
 
                         <p className="mt-6 text-lg leading-relaxed text-ink-body max-w-lg">
-                            Full-stack AI engineer — React, React Native, and AI products, built end to end. 9 years
-                            shipping for startups and founders.
+                            I built Sidely to review Google Ads accounts. I also help product teams find where customers drop off and run A/B tests to improve conversion.
                         </p>
 
                         <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -58,7 +56,7 @@ export default function Hero() {
                             <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
                                 <TopRatedBadge />
                                 <span className="hidden sm:block h-9 w-px shrink-0 bg-line" aria-hidden="true" />
-                                <ClaudeCode />
+                                <p className="text-sm font-medium text-ink-body">9 years building web products<br /><span className="text-ink-muted">React · Next.js · Node.js</span></p>
                             </div>
                         </div>
                     </div>

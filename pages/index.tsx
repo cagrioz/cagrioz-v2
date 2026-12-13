@@ -4,7 +4,6 @@ import Hero from '../components/home/Hero';
 import Ticker from '../components/home/Ticker';
 import Capabilities from '../components/home/Capabilities';
 import Products from '../components/home/Products';
-import Work from '../components/home/Work';
 import Reviews from '../components/home/Reviews';
 import Timeline from '../components/home/Timeline';
 import About from '../components/home/About';
@@ -17,7 +16,8 @@ const Home: NextPage = () => {
         '@type': 'Person',
         name: site.fullName,
         alternateName: site.name,
-        jobTitle: 'AI Product Engineer',
+        jobTitle: site.role,
+        knowsAbout: ['AI agents', 'Full-stack development', 'Conversion rate optimization', 'Retrieval-augmented generation'],
         url: site.url,
         email: `mailto:${site.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'İzmir', addressCountry: 'TR' },
@@ -41,7 +41,6 @@ const Home: NextPage = () => {
             <Ticker />
             <Products />
             <Capabilities />
-            <Work />
             <Reviews />
             <Timeline />
             <About />

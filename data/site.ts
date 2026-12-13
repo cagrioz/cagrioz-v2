@@ -2,24 +2,23 @@ export const site = {
     name: 'Cagri Ozarpaci',
     fullName: 'Çağrı Özarpacı',
     initials: 'CÖ',
-    role: 'Product Engineer',
+    role: 'Full Stack AI & Growth Engineer',
     location: 'Izmir, Turkey — remote',
     email: 'devcagri@gmail.com',
     whatsapp: '+905423551213',
     whatsappDisplay: '+90 542 355 12 13',
     domain: 'cagrioz.com',
-    url: 'https://cagrioz.com',
+    url: 'https://www.cagrioz.com',
     availability: 'Available for new work',
     years: '9 years',
     upwork: {
         url: 'https://www.upwork.com/freelancers/ozcagri',
         badge: 'Top Rated Plus',
         jss: '100% Job Success',
-        rating: '5.0',
     },
-    metaTitle: 'Cagri Ozarpaci — Full-Stack AI Engineer',
+    metaTitle: 'Cagri Ozarpaci — Full Stack AI & Growth Engineer',
     metaDescription:
-        'Cagri Ozarpaci is a full-stack AI engineer — LLM apps, RAG, and agents, built end to end. He ships products people actually use, and drops into teams to move fast.',
+        'I build AI agents and run conversion experiments for SaaS teams. Explore my work on Sidely, Meet Eric, Rentumo, Parrot AI and HeliosX.',
 } as const;
 
 export interface SocialLink {

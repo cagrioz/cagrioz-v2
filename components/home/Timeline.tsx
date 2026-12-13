@@ -49,7 +49,7 @@ export default function Timeline() {
     const total = climb.length;
 
     return (
-        <section className="py-20 md:py-28">
+        <section id="experience" className="py-20 md:py-28 scroll-mt-16">
             <div className="shell">
                 <div className="grid lg:grid-cols-[0.8fr_2fr] gap-12 lg:gap-16">
                     <div className="lg:sticky lg:top-28 lg:self-start">
@@ -62,8 +62,7 @@ export default function Timeline() {
                                 9 years, <span className="accent-italic text-gradient">latest first</span>.
                             </h2>
                             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-                                Scroll down to travel back — through every engagement to 2017, where the fundamentals
-                                come from.
+                                Selected roles since 2017, from frontend development to leading AI and growth projects.
                             </p>
 
                             {/* Live altitude readout: badges light up as the rail fills. */}

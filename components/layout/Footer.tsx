@@ -16,8 +16,7 @@ export default function Footer() {
                             {site.email}
                         </a>
                         <p className="mt-4 text-bone-muted max-w-prose">
-                            Product engineer working across frontend, full-stack, and applied AI — from first concept to
-                            production polish.
+                            Full-stack AI and growth engineering. Based in Izmir, working with teams remotely.
                         </p>
                     </div>
 

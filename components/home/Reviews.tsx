@@ -52,7 +52,7 @@ export default function Reviews() {
                             <span className="eyebrow">Reviews</span>
                         </div>
                         <h2 className="mt-5 font-display text-display-md text-ink">
-                            Clients keep coming <span className="accent-italic text-gradient">back</span>.
+                            What <span className="accent-italic text-gradient">clients</span> say
                         </h2>
                     </div>
                     <a
@@ -67,7 +67,7 @@ export default function Reviews() {
                         </span>
                         <span className="h-6 w-px bg-line-strong" />
                         <span className="text-sm text-ink-body">
-                            <span className="font-medium text-flame-ink">5.0</span> ★ · 100% Job Success
+                            {site.upwork.jss}
                         </span>
                     </a>
                 </Reveal>
