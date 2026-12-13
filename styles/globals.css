@@ -99,7 +99,7 @@
 
     /* Gradient text */
     .text-gradient {
-        background: var(--brand-grad);
+        background: linear-gradient(110deg, #058db9, #4d62e7 50%, #8940e8 90%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -123,7 +123,7 @@
     }
 
     .btn-primary {
-        background-image: var(--brand-grad);
+        background-image: linear-gradient(120deg, #087eae, #514bdf 55%, #763cdb);
         background-size: 140% 140%;
         background-position: 0% 50%;
         color: #fff;

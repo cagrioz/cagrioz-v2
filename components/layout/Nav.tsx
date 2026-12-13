@@ -29,22 +29,30 @@ export default function Nav() {
     return (
         <header
             className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-                scrolled || open ? 'bg-paper/85 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
+                scrolled || open
+                    ? 'bg-paper/85 backdrop-blur-md border-b border-line'
+                    : 'border-b border-transparent'
             }`}
         >
             <div className="shell flex items-center justify-between h-16 md:h-[4.5rem]">
-                <Link
-                    href="/"
-                    className="group inline-flex items-end gap-[0.1em] font-display text-xl md:text-2xl font-semibold leading-none tracking-tight text-ink"
-                    aria-label={`${site.name} — home`}
-                >
-                    <span className="leading-none">Cagri</span>
-                    {/* the dot is the whole mark — gradient fill, blooms on hover */}
-                    <span
-                        className="mb-[0.05em] h-[0.28em] w-[0.28em] rounded-full bg-brand-grad transition-transform duration-500 ease-editorial group-hover:scale-[1.5]"
-                        aria-hidden="true"
-                    />
-                </Link>
+                <div className="flex items-center gap-5">
+                    <Link
+                        href="/"
+                        className="group inline-flex items-end gap-[0.1em] font-display text-xl md:text-2xl font-semibold leading-none tracking-tight text-ink"
+                        aria-label={`${site.name} — home`}
+                    >
+                        <span className="leading-none">Cagri</span>
+                        {/* the dot is the whole mark — gradient fill, blooms on hover */}
+                        <span
+                            className="mb-[0.05em] h-[0.28em] w-[0.28em] rounded-full bg-brand-grad transition-transform duration-500 ease-editorial group-hover:scale-[1.5]"
+                            aria-hidden="true"
+                        />
+                    </Link>
+                    <span className="hidden lg:inline-flex items-center gap-2 text-xs text-ink-body">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                        {site.availability}
+                    </span>
+                </div>
 
                 <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
                     {nav.map((item) => (
@@ -107,11 +115,7 @@ export default function Nav() {
                             {item.label}
                         </a>
                     ))}
-                    <a
-                        href="#contact"
-                        onClick={() => setOpen(false)}
-                        className="btn btn-primary mt-4 w-full"
-                    >
+                    <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
                         Let’s talk
                     </a>
                 </nav>
