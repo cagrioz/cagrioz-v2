@@ -29,14 +29,14 @@ export default function Contact() {
                     </span>
 
                     <h2 className="mt-7 font-display text-display-lg text-bone text-balance">
-                        What would you like to <span className="accent-italic text-gradient">improve?</span>
+                        What would you like to <span className="accent-italic text-indigo-200">improve?</span>
                     </h2>
                     <p className="mt-6 text-lg md:text-xl text-bone-muted leading-relaxed max-w-2xl mx-auto">
                         Tell me about an AI feature that keeps failing or a step where customers leave. I’ll suggest what to investigate first and how to measure the change.
                     </p>
 
                     <div className="mt-9 flex flex-wrap justify-center items-center gap-3">
-                        <a href={`mailto:${site.email}`} className="btn btn-primary">
+                        <a href={`mailto:${site.email}`} className="btn btn-primary !bg-white !text-ink">
                             {site.email}
                             <ArrowUpRight size={16} />
                         </a>

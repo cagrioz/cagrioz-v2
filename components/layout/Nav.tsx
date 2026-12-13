@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { site, nav } from '../../data/site';
@@ -38,20 +39,20 @@ export default function Nav() {
                 <div className="flex items-center gap-5">
                     <Link
                         href="/"
-                        className="group inline-flex items-end gap-[0.1em] font-display text-xl md:text-2xl font-semibold leading-none tracking-tight text-ink"
+                        className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-[-.045em] text-ink"
+                        onClick={() => setOpen(false)}
                         aria-label={`${site.name} — home`}
                     >
-                        <span className="leading-none">Cagri</span>
-                        {/* the dot is the whole mark — gradient fill, blooms on hover */}
-                        <span
-                            className="mb-[0.05em] h-[0.28em] w-[0.28em] rounded-full bg-brand-grad transition-transform duration-500 ease-editorial group-hover:scale-[1.5]"
-                            aria-hidden="true"
+                        <Image
+                            src="/monogram.svg"
+                            alt=""
+                            width={39}
+                            height={32}
+                            style={{ height: 'auto' }}
+                            unoptimized
                         />
+                        <span>{site.name}</span>
                     </Link>
-                    <span className="hidden lg:inline-flex items-center gap-2 text-xs text-ink-body">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                        {site.availability}
-                    </span>
                 </div>
 
                 <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
@@ -100,6 +101,7 @@ export default function Nav() {
             {/* Mobile menu */}
             <div
                 id="mobile-menu"
+                hidden={!open}
                 className={`md:hidden overflow-hidden transition-[max-height] duration-500 ease-editorial ${
                     open ? 'max-h-96' : 'max-h-0'
                 }`}

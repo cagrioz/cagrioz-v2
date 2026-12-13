@@ -56,7 +56,7 @@ export default function About() {
                             <span className="eyebrow">Off the clock</span>
                         </div>
                         <h2 className="mt-5 font-display text-display-md text-ink text-balance">
-                            Competitive on the court, <span className="accent-italic text-gradient">obsessive</span> about
+                            Competitive on the court, <span className="accent-italic text-ink-accent">obsessive</span> about
                             the details.
                         </h2>
 

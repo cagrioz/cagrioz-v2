@@ -52,7 +52,7 @@ export default function Reviews() {
                             <span className="eyebrow">Reviews</span>
                         </div>
                         <h2 className="mt-5 font-display text-display-md text-ink">
-                            What <span className="accent-italic text-gradient">clients</span> say
+                            What <span className="accent-italic text-ink-accent">clients</span> say
                         </h2>
                     </div>
                     <a

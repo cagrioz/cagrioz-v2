@@ -8,7 +8,7 @@ interface SeoProps {
     image?: string;
 }
 
-export default function Seo({ title, description, path = '', image = '/og.png' }: SeoProps) {
+export default function Seo({ title, description, path = '', image = '/og.png?v=co2' }: SeoProps) {
     const fullTitle = title ? `${title} — ${site.name}` : site.metaTitle;
     const desc = description ?? site.metaDescription;
     const url = `${site.url}${path}`;

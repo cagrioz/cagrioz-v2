@@ -1,5 +1,4 @@
 import { capabilities } from '../../data/capabilities';
-import ClaudeCode from '../ui/ClaudeCode';
 import TechIcon from '../ui/TechIcon';
 import Reveal from '../ui/Reveal';
 
@@ -13,7 +12,7 @@ export default function Capabilities() {
                         <span className="eyebrow">What I do</span>
                     </div>
                     <h2 className="mt-5 font-display text-display-md text-ink">
-                        How I help <span className="accent-italic text-gradient">product teams</span>
+                        How I help <span className="accent-italic text-ink-accent">product teams</span>
                     </h2>
                 </Reveal>
 
@@ -33,12 +32,6 @@ export default function Capabilities() {
                             <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-body">{c.body}</p>
                         </Reveal>
                     ))}
-                </div>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <ClaudeCode />
-                    <p className="text-sm text-ink-body">
-                        I use it to explore implementations and write tests, then review each diff before it ships.
-                    </p>
                 </div>
             </div>
         </section>

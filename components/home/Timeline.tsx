@@ -59,7 +59,7 @@ export default function Timeline() {
                                 <span className="eyebrow">The climb</span>
                             </div>
                             <h2 className="mt-5 font-display text-display-sm text-ink">
-                                9 years, <span className="accent-italic text-gradient">latest first</span>.
+                                9 years, <span className="accent-italic text-ink-accent">latest first</span>.
                             </h2>
                             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
                                 Selected roles since 2017, from frontend development to leading AI and growth projects.
