@@ -15,7 +15,9 @@
         "focus": [
             "AI engineering",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "Sidely’s Google Ads agent and a sample approval in Telegram",
+        "summary": "I built an agent that spots wasted ad spend, proposes a fix in Slack or Telegram and checks the account after the owner approves it."
     },
     {
         "slug": "meet-eric",
@@ -33,7 +35,9 @@
         "focus": [
             "AI engineering",
             "Growth & CRO"
-        ]
+        ],
+        "coverAlt": "Meet Eric’s demo briefing and an A/B test preview",
+        "summary": "I led engineering on an AI analyst that checks which pages and ad channels brought in revenue."
     },
     {
         "slug": "rentumo",
@@ -48,7 +52,9 @@
         ],
         "focus": [
             "Growth & CRO"
-        ]
+        ],
+        "coverAlt": "Rentumo’s UK rental search on desktop and mobile",
+        "summary": "I mapped the decisions renters make between their first search, contacting a landlord and paying for Premium."
     },
     {
         "slug": "parrot",
@@ -66,7 +72,9 @@
         "focus": [
             "AI engineering",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "Parrot AI’s image and video tools",
+        "summary": "I worked on editing an image across multiple prompts, choosing a model and handling failed generations."
     },
     {
         "slug": "medexpress",
@@ -83,7 +91,9 @@
         ],
         "focus": [
             "Growth & CRO"
-        ]
+        ],
+        "coverAlt": "Treatment navigation on MedExpress",
+        "summary": "I built patient onboarding pages and ran A/B tests in Amplitude from consultation to checkout."
     },
     {
         "slug": "eevy",
@@ -101,7 +111,9 @@
         "focus": [
             "Growth & CRO",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "The Eevy AI storefront experiment preview",
+        "summary": "I built a live A/B test editor and shipped Shopify experiments across seven country stores."
     },
     {
         "slug": "ziphealth",
@@ -119,7 +131,9 @@
         "focus": [
             "Growth & CRO",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "ZipHealth treatment selection on mobile and desktop",
+        "summary": "I built reusable React components so the HeliosX team could test checkout changes across brands."
     },
     {
         "slug": "osmosis",
@@ -136,7 +150,9 @@
         ],
         "focus": [
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "The Osmosis medical library and topic browser",
+        "summary": "I helped migrate the medical library to Next.js while the team kept test coverage above 90%."
     },
     {
         "slug": "levity",
@@ -154,7 +170,9 @@
         "focus": [
             "Growth & CRO",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "The Levity onboarding page",
+        "summary": "I built React variants and tested which changes helped patients take the next step."
     },
     {
         "slug": "urbx",
@@ -171,7 +189,9 @@
         ],
         "focus": [
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "The Urbx logistics website",
+        "summary": "I migrated the frontend to React and Next.js and contributed to the internal admin dashboard."
     },
     {
         "slug": "audiancer",
@@ -189,6 +209,8 @@
         "focus": [
             "AI engineering",
             "Full-stack"
-        ]
+        ],
+        "coverAlt": "Audiancer’s landing page and AI report preview",
+        "summary": "I built a tool that reads social comments and groups audience objections, pain points and content ideas."
     }
 ]

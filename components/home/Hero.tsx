@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { site } from '../../data/site';
 import Workflow from './Workflow';
 import styles from './Studio.module.css';
@@ -6,40 +7,44 @@ export default function Hero() {
     return (
         <section className={styles.hero}>
             <div className={`shell ${styles.inner}`}>
-                <h1>
-                    <span>I build AI agents</span>{' '}
-                    <span>
-                        <span>and test what</span>{' '}
+                <div className={styles.copy}>
+                    <h1>
+                        <span>I build AI</span> <span>products and</span>{' '}
                         <span>
-                            drives <i className="accent-italic">growth.</i>
+                            help them <i className="accent-italic">sell.</i>
                         </span>
-                    </span>
-                </h1>
+                    </h1>
 
-                <div className={styles.lede}>
                     <p className={styles.intro}>
-                        I built Sidely, a Google Ads agent that asks before it acts. I help SaaS teams turn trials
-                        into paid subscriptions by A/B testing onboarding and checkout.
+                        I’m Cagri, a full-stack AI and growth engineer. I built Sidely, a Google Ads agent, and I
+                        run A/B tests on SaaS onboarding and checkout.
                     </p>
-                    <div>
-                        <div className={styles.actions}>
-                            <a href="#products" className={`btn ${styles.cta}`}>
-                                See the work
-                            </a>
-                            <a href="#contact" className={styles.contact}>
-                                Contact me
-                            </a>
-                        </div>
+
+                    <div className={styles.actions}>
+                        <a href="#products" className={`btn ${styles.cta}`}>
+                            See the work
+                        </a>
                         <p className={styles.record}>
                             <a href={site.upwork.url} target="_blank" rel="noopener noreferrer">
                                 {site.upwork.badge} on Upwork
                             </a>
-                            <span>{site.years} in product engineering</span>
+                            <span>{site.years} shipping products</span>
                         </p>
                     </div>
+
+                    <Workflow />
                 </div>
 
-                <Workflow />
+                <div className={styles.portrait}>
+                    <Image
+                        src="/media/me/headshot.jpg"
+                        alt="Cagri Ozarpaci"
+                        fill
+                        priority
+                        quality={92}
+                        sizes="(max-width: 767px) 84px, (max-width: 1023px) 33vw, 368px"
+                    />
+                </div>
             </div>
         </section>
     );

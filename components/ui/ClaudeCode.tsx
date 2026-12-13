@@ -6,7 +6,11 @@ const CLAUDE = '#D97757';
  */
 function Burst() {
     return (
-        <svg viewBox="0 0 24 24" className="relative h-full w-full animate-[spin_26s_linear_infinite]" aria-hidden="true">
+        <svg
+            viewBox="0 0 24 24"
+            className="relative h-full w-full animate-[spin_26s_linear_infinite]"
+            aria-hidden="true"
+        >
             {Array.from({ length: 12 }).map((_, i) => {
                 const long = i % 2 === 0;
                 return (
@@ -22,7 +26,8 @@ function Burst() {
                             style={{
                                 transformBox: 'view-box',
                                 transformOrigin: '12px 12px',
-                                animationDelay: `${(i * 0.18).toFixed(2)}s`,
+                                // Negative, so the chase is already under way on the first frame.
+                                animationDelay: `${(i * 0.18 - 2.2).toFixed(2)}s`,
                             }}
                         />
                     </g>
@@ -32,20 +37,16 @@ function Burst() {
     );
 }
 
-export default function ClaudeCode({ className = '' }: { className?: string }) {
+/** The burst on its soft bloom. Fills whatever box it is given. */
+export function ClaudeSun() {
     return (
-        <span className={`inline-flex items-center gap-2.5 ${className}`}>
-            <span className="relative flex h-6 w-6 shrink-0 items-center justify-center">
-                <span
-                    className="absolute inset-0 rounded-full blur-[10px] animate-glowPulse"
-                    style={{ background: CLAUDE }}
-                    aria-hidden="true"
-                />
-                <Burst />
-            </span>
-            <span className="whitespace-nowrap font-mono text-[0.78rem] leading-none text-ink-muted">
-                Building daily in <span className="font-medium text-ink">Claude Code</span>
-            </span>
+        <span className="relative flex h-full w-full items-center justify-center">
+            <span
+                className="absolute inset-0 rounded-full blur-[10px] animate-glowPulse"
+                style={{ background: CLAUDE }}
+                aria-hidden="true"
+            />
+            <Burst />
         </span>
     );
 }

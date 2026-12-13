@@ -1,102 +1,173 @@
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ClaudeSun } from '../ui/ClaudeCode';
 import styles from './Studio.module.css';
 
+/** How long each line stays. Every drawing finishes its gesture well inside this. */
+const DWELL = 4800;
+
+/** A loupe reads three lines of code, then passes them. */
+function Review() {
+    return (
+        <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2.5 6h14M2.5 12h9M2.5 18h11" stroke="#0f172a" strokeOpacity=".26" strokeWidth="1.7" />
+            <g className={styles.loupe} stroke="#4f46e5" strokeWidth="1.8">
+                <path d="m17.2 15.7 3.7 3.7" />
+                <circle cx="13" cy="11.5" r="5.8" fill="#f7f9fc" />
+                <path className={styles.tick} d="m10.6 11.7 1.7 1.7 3.2-3.6" pathLength={1} />
+            </g>
+        </svg>
+    );
+}
+
+/** Two variants race. B starts behind and wins. */
+function Experiment() {
+    return (
+        <svg viewBox="0 0 24 24">
+            <defs>
+                <linearGradient id="hero-variant-b" x1="0" y1="0" x2="0" y2="1">
+                    <stop stopColor="#22d3ee" />
+                    <stop offset=".5" stopColor="#6366f1" />
+                    <stop offset="1" stopColor="#8b5cf6" />
+                </linearGradient>
+            </defs>
+            <rect
+                className={styles.variantA}
+                x="4"
+                y="11"
+                width="6.5"
+                height="10.5"
+                rx="2"
+                fill="#0f172a"
+                fillOpacity=".22"
+            />
+            <rect
+                className={styles.variantB}
+                x="13.5"
+                y="2.5"
+                width="6.5"
+                height="19"
+                rx="2"
+                fill="url(#hero-variant-b)"
+            />
+        </svg>
+    );
+}
+
+/** A cursor arrives at an empty button and presses it. */
+function Conversion() {
+    return (
+        <svg viewBox="0 0 24 24" strokeLinejoin="round">
+            <g className={styles.button}>
+                <rect
+                    x="1.5"
+                    y="4.5"
+                    width="19"
+                    height="10.5"
+                    rx="5.25"
+                    fill="none"
+                    stroke="#7c5cf6"
+                    strokeWidth="1.7"
+                />
+                <rect className={styles.filled} x="1.5" y="4.5" width="19" height="10.5" rx="5.25" fill="#7c5cf6" />
+            </g>
+            <path
+                className={styles.cursor}
+                d="m12.2 9.8 9.6 3.8-4.1 1.8-1.8 4.1z"
+                fill="#0f172a"
+                stroke="#f7f9fc"
+                strokeWidth="1.5"
+                paintOrder="stroke"
+            />
+        </svg>
+    );
+}
+
+const activities: { verb: string; subject: string; art: ReactNode }[] = [
+    { verb: 'Coding with', subject: 'Claude Code', art: <ClaudeSun /> },
+    { verb: 'Reviewing code with', subject: 'Codex', art: <Review /> },
+    { verb: 'Running', subject: 'CRO experiments', art: <Experiment /> },
+    { verb: 'Optimizing', subject: 'checkout', art: <Conversion /> },
+];
+
 /**
- * One line of code, corrected like a printer's proof. Claude Code drafts it,
- * Codex marks an insertion, and the line opens to take it once Cagri agrees.
+ * One quiet line about the working day. All the activities share a single grid
+ * cell, so the line is always as wide as its longest entry and nothing moves.
  *
- * The plain markup is the finished proof. `play` only adds the route to it, so
- * reduced motion and "Skip" both land on the same frame.
+ * Hover or keyboard focus pauses it and a click holds it. With reduced motion it
+ * stays still, and a click steps to the next activity instead.
  */
-type State = 'play' | 'wait' | 'done';
-
 export default function Workflow() {
-    const figure = useRef<HTMLElement>(null);
-    const [state, setState] = useState<State>('play');
+    const [step, setStep] = useState(0);
+    const [held, setHeld] = useState(false);
+    const [over, setOver] = useState(false);
+    const [still, setStill] = useState(false);
+    const paused = held || over;
 
-    // The sequence starts with the first paint. If the proof is still below the
-    // fold (phones), hold it at the first frame until it scrolls into view.
     useEffect(() => {
-        const el = figure.current;
-        if (!el) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            setState('done');
-            return;
-        }
-        let first = true;
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry && entry.intersectionRatio >= 0.5) {
-                    // Hydration can arrive after the sequence has already ended.
-                    const ended =
-                        first && el.getAnimations({ subtree: true }).every((a) => a.playState === 'finished');
-                    setState((s) => (ended ? 'done' : s === 'wait' ? 'play' : s));
-                    observer.disconnect();
-                } else if (first) {
-                    setState('wait');
-                }
-                first = false;
-            },
-            { threshold: 0.5 },
-        );
-        observer.observe(el);
-        return () => observer.disconnect();
+        const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const sync = () => setStill(query.matches);
+        sync();
+        query.addEventListener('change', sync);
+        return () => query.removeEventListener('change', sync);
     }, []);
 
-    const motion = state === 'done' ? '' : state === 'wait' ? `${styles.play} ${styles.wait}` : styles.play;
+    useEffect(() => {
+        if (paused || still) return;
+        const timer = setTimeout(() => setStep((s) => s + 1), DWELL);
+        return () => clearTimeout(timer);
+    }, [step, paused, still]);
+
+    function press() {
+        if (still) {
+            setStep((s) => s + 1);
+            return;
+        }
+        // Resuming should be immediate, even with the pointer still on the line.
+        if (held) setOver(false);
+        setHeld(!held);
+    }
+
+    const current = step % activities.length;
+    const previous = step === 0 ? -1 : (step - 1) % activities.length;
 
     return (
-        <figure ref={figure} className={styles.proof}>
-            <figcaption className={styles.task}>
-                <span>Sidely example · When to pause a keyword</span>
-                <button type="button" onClick={() => setState(state === 'done' ? 'play' : 'done')}>
-                    {state === 'done' ? 'Replay' : 'Skip'}
-                </button>
-            </figcaption>
+        <div className={`${styles.activity} ${paused ? styles.paused : ''} ${held ? styles.held : ''}`}>
+            <p className="sr-only">
+                Most days I’m coding with Claude Code, reviewing code with Codex, running CRO experiments and
+                optimizing checkout.
+            </p>
 
-            {/* Entering or leaving `wait` remounts this, which rewinds the sequence. */}
-            <div key={state === 'wait' ? 'wait' : 'live'} className={motion}>
-                <code className={styles.code}>
-                    <span className={styles.draft}>{'if (noLeads'}</span>
-                    <span className={styles.insert}>
-                        <span className={styles.word}>{' && approved'}</span>
-                        <span className={styles.hand} aria-hidden="true">
-                            {'&& approved'}
+            <div className={styles.stage} aria-hidden="true">
+                {activities.map(({ verb, subject, art }, i) => (
+                    <div
+                        key={subject}
+                        className={`${styles.item} ${i === current ? styles.on : i === previous ? styles.was : ''}`}
+                    >
+                        <span className={styles.art}>{art}</span>
+                        <span className={styles.words}>
+                            {verb} <b>{subject}</b>
                         </span>
-                        <svg className={styles.caret} viewBox="0 0 24 18" fill="none" aria-hidden="true">
-                            <path d="M2 16.2C6 11.4 9.4 6.4 11.8 1.6c2.5 5.2 5.9 10 10.4 14" pathLength={1} />
+                        <svg className={styles.glyph} viewBox="0 0 10 10" fill="currentColor">
+                            <path
+                                d={still ? 'M3 1l5 4-5 4z' : held ? 'M2 .8v8.4L9 5z' : 'M2 1h2v8H2zM6 1h2v8H6z'}
+                            />
                         </svg>
-                        <span className={styles.rule} aria-hidden="true" onAnimationEnd={() => setState('done')} />
-                    </span>
-                    <span className={styles.close}>)</span>
-                    <span className={styles.call}>{' pause(keyword)'}</span>
-                </code>
-
-                <ol className={styles.notes}>
-                    <li>
-                        <p className={styles.who}>
-                            <strong>Claude Code</strong>
-                        </p>
-                        <p className={styles.says}>Drafts the rule for zero leads.</p>
-                    </li>
-                    <li>
-                        <p className={styles.who}>
-                            <strong>Codex</strong>
-                        </p>
-                        <p className={styles.says}>Reviews the code and flags a gap.</p>
-                    </li>
-                    <li>
-                        <Image src="/media/me/headshot.jpg" alt="" width={52} height={52} sizes="52px" priority />
-                        <div>
-                            <p className={styles.who}>
-                                <strong>Cagri</strong>
-                            </p>
-                            <p className={styles.says}>Requires the owner’s approval.</p>
-                        </div>
-                    </li>
-                </ol>
+                    </div>
+                ))}
             </div>
-        </figure>
+
+            <button
+                type="button"
+                className={styles.control}
+                aria-label={
+                    still ? 'Show next activity' : held ? 'Resume activity animation' : 'Pause activity animation'
+                }
+                onClick={press}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(true)}
+                onPointerLeave={() => setOver(false)}
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOver(true)}
+                onBlur={() => setOver(false)}
+            />
+        </div>
     );
 }

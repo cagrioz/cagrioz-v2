@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { useRef, useState } from 'react';
 import projects from '../../data/portfolio.json';
 import { ArrowUpRight } from '../ui/Icon';
@@ -8,19 +8,41 @@ const filters = ['All work', 'AI engineering', 'Growth & CRO', 'Full-stack'] as 
 type Filter = (typeof filters)[number];
 type Project = (typeof projects)[number];
 
-const screens: Record<string, string> = {
-    sidely: 'Sidely’s Google Ads agent and its approval flow',
-    'meet-eric': 'Meet Eric demo showing an A/B test proposal and mobile preview',
-    rentumo: 'Rentumo’s UK rental search and search agent',
-    parrot: 'Parrot AI’s image and video tools',
-    medexpress: 'Treatment navigation on MedExpress',
-    eevy: 'Eevy AI’s Shopify experiment preview',
-    ziphealth: 'The ZipHealth treatment selection page',
-    osmosis: 'The Osmosis medical library and topic browser',
-    levity: 'The Levity onboarding page',
-    urbx: 'The Urbx logistics website',
-    audiancer: 'An Audiancer report grouping audience sentiment by topic',
-};
+function CaseCover({ project, featured }: { project: Project; featured: boolean }) {
+    const { slug, coverAlt } = project;
+    // The lead gets its own wide composition. Phones use the full portrait-friendly cover.
+    const wide = featured
+        ? getImageProps({
+              src: `/media/cases/${slug}-feature.webp`,
+              width: 2400,
+              quality: 88,
+              height: 1200,
+              sizes: '(max-width: 1248px) 92vw, 1152px',
+              alt: coverAlt,
+          }).props
+        : null;
+    return (
+        <picture className={styles.art}>
+            {wide && (
+                <source
+                    media="(min-width: 768px)"
+                    srcSet={wide.srcSet}
+                    sizes={wide.sizes}
+                    width="2400"
+                    height="1200"
+                />
+            )}
+            <Image
+                src={`/media/cases/${slug}.webp`}
+                width={1600}
+                quality={87}
+                height={1200}
+                sizes={featured ? '92vw' : '(max-width: 699px) 92vw, (max-width: 1248px) 46vw, 560px'}
+                alt={coverAlt}
+            />
+        </picture>
+    );
+}
 
 function ProjectLink({ project }: { project: Project }) {
     const url =
@@ -43,6 +65,8 @@ export default function Products() {
     const dialog = useRef<HTMLDialogElement>(null);
     const visible = projects.filter((p) => filter === 'All work' || p.focus.includes(filter));
     const selected = current === null ? null : visible[current];
+    const screen =
+        selected && `/media/${selected.slug === 'audiancer' ? 'cases' : 'showcase'}/${selected.slug}-screen.webp`;
 
     function show(index: number) {
         setCurrent(index);
@@ -64,10 +88,17 @@ export default function Products() {
                             <button
                                 key={option}
                                 type="button"
+                                aria-label={option}
                                 aria-pressed={filter === option}
                                 onClick={() => setFilter(option)}
                             >
-                                {option}
+                                {option === 'AI engineering' ? (
+                                    <>
+                                        AI<span className="max-[353px]:hidden"> engineering</span>
+                                    </>
+                                ) : (
+                                    option
+                                )}
                             </button>
                         ))}
                     </div>
@@ -78,50 +109,26 @@ export default function Products() {
                 <div className={styles.grid} key={filter}>
                     {visible.map((project, i) => {
                         const featured = project.slug === 'sidely' && filter === 'All work';
-                        const label = project.title.split(' | ')[1] ?? project.role;
                         return (
                             <article
                                 id={project.slug}
                                 key={project.slug}
                                 className={featured ? styles.lead : undefined}
                             >
-                                <button
-                                    type="button"
-                                    className={styles.art}
-                                    onClick={() => show(i)}
-                                    aria-haspopup="dialog"
-                                    aria-label={`View ${project.name} project`}
-                                >
-                                    <Image
-                                        src={`/media/showcase/${project.slug}.webp`}
-                                        width={1600}
-                                        height={1200}
-                                        sizes={
-                                            featured
-                                                ? '(max-width: 767px) 92vw, 680px'
-                                                : '(max-width: 699px) 92vw, (max-width: 1050px) 46vw, 560px'
-                                        }
-                                        alt={screens[project.slug] ?? project.name}
-                                    />
-                                </button>
+                                <CaseCover project={project} featured={featured} />
                                 <div className={styles.caption}>
-                                    {featured && <p className={styles.role}>{project.role}</p>}
                                     <h3>
-                                        <button type="button" aria-haspopup="dialog" onClick={() => show(i)}>
-                                            {project.name} <ArrowUpRight size={featured ? 27 : 19} />
+                                        <button
+                                            type="button"
+                                            aria-haspopup="dialog"
+                                            aria-label={`View ${project.name} project`}
+                                            onClick={() => show(i)}
+                                        >
+                                            {project.name} <ArrowUpRight size={20} />
                                         </button>
                                     </h3>
-                                    <p className={styles.summary}>{label}</p>
-                                    {featured && (
-                                        <>
-                                            <p className={styles.excerpt}>
-                                                I built Sidely to spot wasted ad spend between account reviews. It
-                                                sends a proposed fix to Slack or Telegram, waits for approval by
-                                                default and checks that the change worked.
-                                            </p>
-                                            <ProjectLink project={project} />
-                                        </>
-                                    )}
+                                    <p className={styles.summary}>{project.summary}</p>
+                                    {featured && <ProjectLink project={project} />}
                                 </div>
                             </article>
                         );
@@ -133,6 +140,11 @@ export default function Products() {
                 ref={dialog}
                 aria-labelledby="project-title"
                 onClose={() => setCurrent(null)}
+                onKeyDown={(event) => {
+                    if (current === null) return;
+                    if (event.key === 'ArrowRight') show((current + 1) % visible.length);
+                    if (event.key === 'ArrowLeft') show((current + visible.length - 1) % visible.length);
+                }}
                 onClick={(event) => {
                     if (event.target === event.currentTarget) dialog.current?.close();
                 }}
@@ -153,7 +165,7 @@ export default function Products() {
                         </button>
                     </div>
                 </div>
-                {selected && (
+                {selected && screen && (
                     <div className={styles.details}>
                         <div className={styles.info}>
                             <div>
@@ -169,7 +181,7 @@ export default function Products() {
                             </div>
                         </div>
                         <a
-                            href={`/media/showcase/${selected.slug}-screen.webp`}
+                            href={screen}
                             target="_blank"
                             rel="noopener noreferrer"
                             key={selected.slug}
@@ -177,10 +189,14 @@ export default function Products() {
                         >
                             <Image
                                 unoptimized
-                                src={`/media/showcase/${selected.slug}-screen.webp`}
-                                alt={screens[selected.slug] ?? selected.name}
-                                width={1600}
-                                height={1000}
+                                src={screen}
+                                alt={
+                                    selected.slug === 'sidely'
+                                        ? 'Sidely landing page showing its Google Ads approval flow'
+                                        : selected.coverAlt
+                                }
+                                width={selected.slug === 'audiancer' ? 1440 : 1600}
+                                height={selected.slug === 'audiancer' ? 569 : 1000}
                             />
                             <span>
                                 Open full-size screenshot <ArrowUpRight size={16} />
