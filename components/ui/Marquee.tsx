@@ -23,7 +23,7 @@ interface MarqueeProps {
  * gap between them; each group carries the item gap internally AND as trailing
  * padding, so translateX(-100/repeat%) === exactly one group width — no whitespace
  * at the loop seam, and enough copies to keep the strip full at any viewport width.
- * Honors prefers-reduced-motion (globals.css freezes the animation).
+ * Reduced motion keeps a single, manually scrollable copy.
  */
 export default function Marquee({
     children,
@@ -39,18 +39,10 @@ export default function Marquee({
     const groupStyle = { gap, paddingRight: gap } as const;
     return (
         <div
-            className={`group relative overflow-hidden ${className}`}
-            style={
-                fade
-                    ? {
-                          maskImage: 'linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)',
-                          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)',
-                      }
-                    : undefined
-            }
+            className={`group relative overflow-hidden motion-reduce:overflow-x-auto ${fade ? 'motion-safe:[mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]' : ''} ${className}`}
         >
             <div
-                className={`flex w-max animate-marquee ${pauseOnHover ? 'group-hover:[animation-play-state:paused]' : ''}`}
+                className={`flex w-max motion-safe:animate-marquee ${pauseOnHover ? 'group-hover:[animation-play-state:paused]' : ''}`}
                 style={{
                     ['--marquee-duration' as string]: `${duration}s`,
                     ['--marquee-shift' as string]: `-${100 / groups}%`,
@@ -60,7 +52,7 @@ export default function Marquee({
                 {Array.from({ length: groups }).map((_, i) => (
                     <div
                         key={i}
-                        className="flex shrink-0 items-center"
+                        className={`flex shrink-0 ${i > 0 ? 'motion-reduce:hidden' : ''}`}
                         style={groupStyle}
                         aria-hidden={i > 0 ? 'true' : undefined}
                     >

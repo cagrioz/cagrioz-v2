@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-block: clamp(7.5rem, 14.5vh, 10.5rem) clamp(2.15rem, 5vh, 4.75rem);
+    padding-block: clamp(6rem, 12vh, 8rem) clamp(1rem, 2.5vh, 2rem);
 }
 .inner h1 {
     font-size: clamp(3rem, 6.3vw, 5.55rem);
@@ -37,7 +37,7 @@
     align-items: center;
     justify-content: center;
     gap: 2rem;
-    margin-top: clamp(1.7rem, 4.35vh, 3.5rem);
+    margin-top: clamp(1.5rem, 3.6vh, 2.5rem);
     padding-top: 1.35rem;
     border-top: 1px solid #0f172a1a;
 }
@@ -45,9 +45,54 @@
     padding-right: 2rem;
     border-right: 1px solid #0f172a21;
 }
+.preview {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    width: min(100%, 35rem);
+    margin-top: 0.75rem;
+    color: #475569;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+}
+.preview button,
+.preview a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+}
+.preview button {
+    color: #64748b;
+    border-radius: 50%;
+}
+.preview strong {
+    font-weight: 550;
+    white-space: nowrap;
+}
+.preview a:hover,
+.preview button:hover {
+    color: var(--accent-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .preview span {
+        animation: showQuote 0.25s ease-out;
+    }
+}
+@keyframes showQuote {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+}
 @media (max-width: 600px) {
     .inner {
-        padding-block: 6.4rem 1.9rem;
+        padding-block: 5.25rem 1rem;
+    }
+    .preview {
+        font-size: 0.8125rem;
+        min-height: 4.2em;
     }
     .inner h1 {
         max-width: 13ch;
@@ -189,13 +234,6 @@
  * The drawings. Their plain state is the finished frame, so reduced motion lands
  * there. Each plays once as its line arrives; only Claude's sun keeps turning.
  */
-.loupe {
-    animation: read 2.9s ease-in-out 0.4s both;
-}
-.tick {
-    stroke-dasharray: 1;
-    animation: draw 0.45s ease-out 3.15s both;
-}
 .variantA,
 .variantB {
     transform-box: fill-box;
@@ -229,36 +267,6 @@
     animation-play-state: paused;
 }
 
-@keyframes read {
-    0% {
-        transform: translate(-5px, -5.5px);
-    }
-    28% {
-        transform: translate(3px, -5.5px);
-    }
-    50% {
-        transform: translate(-5px, 0.5px);
-    }
-    72% {
-        transform: translate(-3px, 5px);
-    }
-    100% {
-        transform: none;
-    }
-}
-@keyframes draw {
-    0% {
-        opacity: 0;
-        stroke-dashoffset: 1;
-    }
-    1% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 1;
-        stroke-dashoffset: 0;
-    }
-}
 @keyframes trail {
     0% {
         transform: scaleY(0.3);

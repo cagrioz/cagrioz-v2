@@ -28,7 +28,7 @@ function ReviewCard({ r }: { r: Review }) {
             <blockquote className="text-ink-body leading-relaxed text-[0.95rem]">“{r.quote}”</blockquote>
             <figcaption className="mt-auto flex items-center gap-3 pt-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-grad text-white text-xs font-semibold">
-                    {r.initials}
+                    {r.initials ?? <SocialIcon name="upwork" size={17} />}
                 </span>
                 <span>
                     <span className="block text-sm font-medium text-ink">{r.name}</span>
@@ -40,8 +40,8 @@ function ReviewCard({ r }: { r: Review }) {
 }
 
 export default function Reviews() {
-    const rowA = reviews.slice(0, 5);
-    const rowB = reviews.slice(5);
+    const midpoint = Math.ceil(reviews.length / 2);
+    const rows = [reviews.slice(0, midpoint), reviews.slice(midpoint)];
     return (
         <section id="reviews" className="py-20 md:py-28 bg-paper-sunk scroll-mt-20 overflow-hidden">
             <div className="shell">
@@ -66,24 +66,20 @@ export default function Reviews() {
                             <span className="text-sm font-semibold text-ink">Top Rated Plus</span>
                         </span>
                         <span className="h-6 w-px bg-line-strong" />
-                        <span className="text-sm text-ink-body">
-                            {site.upwork.jss}
-                        </span>
+                        <span className="text-sm text-ink-body">{site.upwork.jss}</span>
                     </a>
                 </Reveal>
             </div>
 
-            <div className="mt-14 flex flex-col gap-5">
-                <Marquee duration={55} gap="1.25rem">
-                    {rowA.map((r) => (
-                        <ReviewCard key={r.name + r.quote.slice(0, 8)} r={r} />
-                    ))}
-                </Marquee>
-                <Marquee duration={55} gap="1.25rem" reverse>
-                    {rowB.map((r) => (
-                        <ReviewCard key={r.name + r.quote.slice(0, 8)} r={r} />
-                    ))}
-                </Marquee>
+            {/* At most six full cards plus the gap before the seventh, even on ultra-wide screens. */}
+            <div className="mx-auto mt-14 flex max-w-[2300px] flex-col gap-5">
+                {rows.map((row, index) => (
+                    <Marquee key={index} duration={76} gap="1.25rem" reverse={index === 1} className="-my-2 py-2">
+                        {row.map((review) => (
+                            <ReviewCard key={review.quote} r={review} />
+                        ))}
+                    </Marquee>
+                ))}
             </div>
         </section>
     );

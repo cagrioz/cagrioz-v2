@@ -1,23 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ClaudeSun } from '../ui/ClaudeCode';
+import TechIcon from '../ui/TechIcon';
 import styles from './Studio.module.css';
 
 /** How long each line stays. Every drawing finishes its gesture well inside this. */
 const DWELL = 4800;
-
-/** A loupe reads three lines of code, then passes them. */
-function Review() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M2.5 6h14M2.5 12h9M2.5 18h11" stroke="#0f172a" strokeOpacity=".26" strokeWidth="1.7" />
-            <g className={styles.loupe} stroke="#4f46e5" strokeWidth="1.8">
-                <path d="m17.2 15.7 3.7 3.7" />
-                <circle cx="13" cy="11.5" r="5.8" fill="#f7f9fc" />
-                <path className={styles.tick} d="m10.6 11.7 1.7 1.7 3.2-3.6" pathLength={1} />
-            </g>
-        </svg>
-    );
-}
 
 /** Two variants race. B starts behind and wins. */
 function Experiment() {
@@ -84,7 +71,7 @@ function Conversion() {
 
 const activities: { verb: string; subject: string; art: ReactNode }[] = [
     { verb: 'Coding with', subject: 'Claude Code', art: <ClaudeSun /> },
-    { verb: 'Reviewing code with', subject: 'Codex', art: <Review /> },
+    { verb: 'Reviewing code with', subject: 'Codex', art: <TechIcon name="OpenAI" size={24} /> },
     { verb: 'Running', subject: 'CRO experiments', art: <Experiment /> },
     { verb: 'Optimizing', subject: 'checkout', art: <Conversion /> },
 ];
